@@ -61,3 +61,24 @@ def test_mcp_wire_and_acl(endpoint):
     async def both():
         await asyncio.gather(run(alice,'ADR-002','REQ-003'),run(bob,'REQ-003','ADR-002'))
     asyncio.run(both())
+
+def test_wire_contract_errors_and_positive_get(endpoint):
+    url,alice,_=endpoint
+    async def run():
+        async with httpx.AsyncClient(headers={'Authorization':f'Bearer {alice}'}) as http:
+            async with streamable_http_client(url,http_client=http) as (read,write,_):
+                async with ClientSession(read,write) as session:
+                    await session.initialize()
+                    async def call(name,args):
+                        return await session.call_tool(name,args)
+                    found=await call('knowledge_get',{'source_id':'REQ-001','revision':1,'locator':'section-1'})
+                    assert not found.isError and found.structuredContent['status']=='ok'
+                    for args in [{'query':'REQ-001','project_id':'demo','top_k':0},{'query':'REQ-001','project_id':'demo','filters':{'actor':'bob'}},{'query':'REQ-001','project_id':'demo','top_k':21}]:
+                        result=await call('knowledge_search',args)
+                        assert result.isError
+                    for args in [{'query':'REQ-001','project_id':'other'},{'query':'REQ-001','project_id':'demo','filters':{'scope':'other'}}]:
+                        result=await call('knowledge_search',args)
+                        assert not result.isError and not result.structuredContent['evidence']
+                    bad=await call('knowledge_get',{'source_id':'REQ-001','revision':1,'locator':'other'})
+                    assert not bad.isError and bad.structuredContent['status']=='access_not_confirmed'
+    asyncio.run(run())
