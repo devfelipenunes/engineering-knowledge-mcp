@@ -1,0 +1,45 @@
+name: Structural ingestion and governance
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  parsers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-docx==1.2.0 openpyxl==3.1.5 pytest==8.4.2
+      - run: python -m pytest tests/test_ingestion.py -q
+  governance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: governed_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d governed_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://test:local_test_only@localhost:5432/governed_test
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-postgres.txt -r requirements-semantic.txt python-docx==1.2.0 openpyxl==3.1.5
+      - run: python -m pytest tests/test_governed.py -q --junitxml=governance.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: governance-tests
+          path: governance.xml
