@@ -1,0 +1,33 @@
+name: Auth and agent grader
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  jwt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'PyJWT[crypto]==2.10.1' pytest==8.4.2
+      - run: python -m pytest tests/test_jwt_validation.py -q --junitxml=jwt.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jwt-tests
+          path: jwt.xml
+  grader:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pytest==8.4.2
+      - run: python -m pytest tests/test_agent_grade.py -q --junitxml=grader.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grader-tests
+          path: grader.xml
