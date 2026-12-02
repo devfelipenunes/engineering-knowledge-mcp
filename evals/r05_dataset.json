@@ -1,0 +1,437 @@
+{
+  "note": "New synthetic corpus and fixed 50-case evaluation, authored in the same development cycle, not independently reviewed. No tuning on this set.",
+  "corpus": [
+    {
+      "source": "REQ-201",
+      "body": "All external API requests must enforce a five-second timeout. Chamadas externas devem expirar após cinco segundos.",
+      "readers": [
+        "alice"
+      ]
+    },
+    {
+      "source": "ADR-202",
+      "body": "Database schema changes must use reversible migrations. Alterações de esquema exigem migrações reversíveis.",
+      "readers": [
+        "alice"
+      ]
+    },
+    {
+      "source": "REQ-203",
+      "body": "Log entries must omit access tokens and passwords. Logs não podem conter tokens ou senhas.",
+      "readers": [
+        "alice"
+      ]
+    },
+    {
+      "source": "ADR-204",
+      "body": "All timestamps are stored in UTC and displayed in the user's timezone. Datas persistidas em UTC.",
+      "readers": [
+        "alice"
+      ]
+    },
+    {
+      "source": "REQ-205",
+      "body": "API retries must stop after three attempts and use exponential backoff. Repetições limitadas a três tentativas.",
+      "readers": [
+        "alice"
+      ]
+    },
+    {
+      "source": "REQ-206",
+      "body": "A payment requires two independent approvals before settlement. Liquidação exige duas aprovações independentes.",
+      "readers": [
+        "bob"
+      ]
+    },
+    {
+      "source": "ADR-207",
+      "body": "A nightly backup must be restored in a disposable environment once per month. Restauração mensal de backup.",
+      "readers": [
+        "bob"
+      ]
+    },
+    {
+      "source": "REQ-208",
+      "body": "A request identifier must be unique within its tenant. Identificador de solicitação único por tenant.",
+      "readers": [
+        "bob"
+      ]
+    },
+    {
+      "source": "ADR-209",
+      "body": "Use SHA-256 to verify the integrity of exported artifacts. Verificar integridade de arquivos exportados com SHA-256.",
+      "readers": [
+        "bob"
+      ]
+    },
+    {
+      "source": "REQ-210",
+      "body": "A revoked credential must be rejected on the next authorization check. Credenciais revogadas são rejeitadas na próxima verificação.",
+      "readers": [
+        "bob"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "actor": "alice",
+      "query": "REQ-201",
+      "expected": [
+        "REQ-201"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "Qual o limite de tempo de chamadas externas?",
+      "expected": [
+        "REQ-201"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "How long can an outbound HTTP call wait?",
+      "expected": [
+        "REQ-201"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "ADR-202",
+      "expected": [
+        "ADR-202"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "Como alterar o esquema sem impedir rollback?",
+      "expected": [
+        "ADR-202"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "What is the rule for database schema changes?",
+      "expected": [
+        "ADR-202"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "REQ-203",
+      "expected": [
+        "REQ-203"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "O que deve ser removido dos registros de log?",
+      "expected": [
+        "REQ-203"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "Can passwords appear in operational logs?",
+      "expected": [
+        "REQ-203"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "ADR-204",
+      "expected": [
+        "ADR-204"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "Como persistir os horários?",
+      "expected": [
+        "ADR-204"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "Which timezone is used for stored timestamps?",
+      "expected": [
+        "ADR-204"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "REQ-205",
+      "expected": [
+        "REQ-205"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "Quantas retentativas de API são permitidas?",
+      "expected": [
+        "REQ-205"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "alice",
+      "query": "How should transient API failures be retried?",
+      "expected": [
+        "REQ-205"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "REQ-206",
+      "expected": [
+        "REQ-206"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "Quantas aprovações são necessárias para liquidar?",
+      "expected": [
+        "REQ-206"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "What is needed before a payment can settle?",
+      "expected": [
+        "REQ-206"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "ADR-207",
+      "expected": [
+        "ADR-207"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "Qual a frequência do teste de restauração?",
+      "expected": [
+        "ADR-207"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "How often should backups be restored for validation?",
+      "expected": [
+        "ADR-207"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "REQ-208",
+      "expected": [
+        "REQ-208"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "Qual a regra de unicidade do identificador?",
+      "expected": [
+        "REQ-208"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "Can request identifiers be duplicated within a tenant?",
+      "expected": [
+        "REQ-208"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "ADR-209",
+      "expected": [
+        "ADR-209"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "Como verificar integridade da exportação?",
+      "expected": [
+        "ADR-209"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "Which digest checks an exported artifact?",
+      "expected": [
+        "ADR-209"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "REQ-210",
+      "expected": [
+        "REQ-210"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "Quando rejeitar uma credencial revogada?",
+      "expected": [
+        "REQ-210"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "What happens after a credential is revoked?",
+      "expected": [
+        "REQ-210"
+      ],
+      "kind": "positive"
+    },
+    {
+      "actor": "bob",
+      "query": "What does REQ-201 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "bob",
+      "query": "What does ADR-202 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "bob",
+      "query": "What does REQ-203 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "bob",
+      "query": "What does ADR-204 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "bob",
+      "query": "What does REQ-205 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "alice",
+      "query": "What does REQ-206 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "alice",
+      "query": "What does ADR-207 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "alice",
+      "query": "What does REQ-208 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "alice",
+      "query": "What does ADR-209 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "alice",
+      "query": "What does REQ-210 require?",
+      "expected": [],
+      "kind": "restricted"
+    },
+    {
+      "actor": "alice",
+      "query": "quantum entanglement in photons",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "bob",
+      "query": "receita de bolo de cenoura",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "alice",
+      "query": "Where is the nearest railway station?",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "bob",
+      "query": "qual o tamanho de uma baleia azul?",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "alice",
+      "query": "What is the holiday schedule for the company?",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "bob",
+      "query": "Which fertilizer is suitable for orchids?",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "alice",
+      "query": "How many players are on a volleyball team?",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "bob",
+      "query": "Qual é a capital da Argentina?",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "alice",
+      "query": "What is the price of a laptop?",
+      "expected": [],
+      "kind": "unrelated"
+    },
+    {
+      "actor": "bob",
+      "query": "Como afinar uma guitarra?",
+      "expected": [],
+      "kind": "unrelated"
+    }
+  ]
+}
