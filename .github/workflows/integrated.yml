@@ -1,0 +1,36 @@
+name: Integrated MCP
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: integrated_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d integrated_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://test:local_test_only@localhost:5432/integrated_test
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt -r requirements-postgres.txt -r requirements-semantic.txt 'PyJWT[crypto]==2.10.1'
+      - run: python -m pytest tests/test_integrated.py -q --junitxml=integrated.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-tests
+          path: integrated.xml
