@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cpqd-engineering-knowledge-mcp"
+version = "0.1.0"
+description = "Local-first engineering knowledge MCP for CPQD"
+requires-python = ">=3.11"
+dependencies = ["fastmcp==4.2.8"]
+
+[project.scripts]
+cpqd-mcp = "cpqd_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
